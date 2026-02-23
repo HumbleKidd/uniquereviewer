@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reviews • Cosmic Glow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #fdfaf5;
+      --accent: #e07a5f;
+      --accent-dark: #c45d44;
+      --text: #2d1e12;
+      --text-light: #6b5e4e;
+      --card: #ffffff;
+      --gold: #d4a373;
+      --soft-gray: #f0ede8;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      text-align: center;
+      padding: 5rem 1.5rem 3rem;
+      background: linear-gradient(135deg, rgba(224,122,95,0.07) 0%, rgba(212,163,115,0.05) 100%);
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.8rem;
+      letter-spacing: -1px;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      color: var(--text-light);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .review-card {
+      background: var(--card);
+      border-radius: 1.6rem;
+      padding: 1.8rem 1.9rem;
+      box-shadow: 0 8px 32px rgba(45,30,18,0.06);
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(212,163,115,0.08);
+    }
+
+    .review-card::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at 30% 20%, rgba(224,122,95,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+
+    .review-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 24px 48px rgba(45,30,18,0.12);
+    }
+
+    .review-card:hover::before { opacity: 1; }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .name-and-stars {
+      flex: 1;
+    }
+
+    .review-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin-top: 0.3rem;
+    }
+
+    .review-text {
+      color: var(--text-light);
+      font-size: 1.05rem;
+      margin-top: 0.8rem;
+    }
+
+    .form-section, .admin-section {
+      background: var(--card);
+      border-radius: 1.6rem;
+      padding: 2.5rem;
+      box-shadow: 0 12px 40px rgba(45,30,18,0.08);
+      margin-bottom: 3rem;
+      border: 1px solid rgba(212,163,115,0.1);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      margin-bottom: 1.8rem;
+      color: var(--text);
+      text-align: center;
+    }
+
+    form {
+      display: grid;
+      gap: 1.6rem;
+    }
+
+    input, textarea {
+      padding: 1rem 1.4rem;
+      border: 1px solid rgba(107,94,78,0.2);
+      border-radius: 1rem;
+      font-size: 1.05rem;
+      background: var(--soft-gray);
+      transition: all 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(224,122,95,0.12);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .rating-group {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      font-size: 2.2rem;
+    }
+
+    .rating-group input { display: none; }
+
+    .rating-group label {
+      color: #e0e0e0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .rating-group input:checked ~ label,
+    .rating-group label:hover,
+    .rating-group label:hover ~ label {
+      color: var(--gold);
+      transform: scale(1.15);
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 1.1rem 2.2rem;
+      border-radius: 1rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      justify-self: center;
+    }
+
+    button:hover {
+      background: var(--accent-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(224,122,95,0.3);
+    }
+
+    /* Admin */
+    #admin .form-section {
+      background: linear-gradient(135deg, #fffaf0, #fff5eb);
+      border-color: rgba(224,122,95,0.2);
+    }
+
+    .pending-grid {
+      display: grid;
+      gap: 1.6rem;
+    }
+
+    .pending-card {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1.6rem;
+      border: 1px dashed var(--accent);
+    }
+
+    .pending-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .approve-btn { background: #4ade80; }
+    .approve-btn:hover { background: #22c55e; }
+
+    .delete-btn { background: #f87171; }
+    .delete-btn:hover { background: #ef4444; }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--soft-gray);
+    }
+
+    @media (max-width: 700px) {
+      header { padding: 4rem 1rem 2.5rem; }
+      h2 { font-size: 2rem; }
+      .reviews-grid { gap: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Cosmic Glow</h1>
+    <p>Handcrafted serenity in every drop — see why people are obsessed</p>
+  </header>
+
+  <main>
+
+    <section class="reviews-grid" id="review-list">
+      <!-- Reviews inserted here -->
+    </section>
+
+    <section class="form-section">
+      <h2>Share Your Glow</h2>
+      <form id="review-form">
+        <input type="text" id="name" placeholder="Your name (or stay mysterious)" autocomplete="name">
+
+        <div class="rating-group">
+          <input type="radio" id="r5" name="rating" value="5"><label for="r5">★</label>
+          <input type="radio" id="r4" name="rating" value="4"><label for="r4">★</label>
+          <input type="radio" id="r3" name="rating" value="3"><label for="r3">★</label>
+          <input type="radio" id="r2" name="rating" value="2"><label for="r2">★</label>
+          <input type="radio" id="r1" name="rating" value="1" checked><label for="r1">★</label>
+        </div>
+
+        <textarea id="comment" placeholder="Tell us how it feels..." required></textarea>
+        <button type="submit">Send Your Review</button>
+      </form>
+    </section>
+
+    <section class="admin-section" id="admin">
+      <h2>Admin — Hidden Door</h2>
+      <form id="admin-login" class="form-section" style="margin:0;">
+        <input type="email" id="admin-email" placeholder="Email" required>
+        <input type="password" id="admin-password" placeholder="Secret key" required>
+        <button type="submit">Open Sesame</button>
+      </form>
+
+      <div id="admin-content" style="display:none;">
+        <h2>Waiting to Shine</h2>
+        <div class="pending-grid" id="pending-list"></div>
+        <button id="logout" style="margin:2rem auto 0; display:block; background:#9ca3af;">Close Portal</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Cosmic Glow • Made with moonlight & coffee
+  </footer>
+
+  <script>
+    const ADMIN_EMAIL    = 'mrhumblekyle@gmail.com';
+    const ADMIN_PASSWORD = 'admin123'; // CHANGE THIS IN REAL USE !!!
+
+    const APPROVED_KEY = 'cosmicApproved';
+    const PENDING_KEY  = 'cosmicPending';
+
+    function getData(key) { return JSON.parse(localStorage.getItem(key)) || []; }
+    function saveData(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+
+    function createAvatar(name) {
+      const initials = name.trim() ? name.trim()[0].toUpperCase() : '?';
+      return `<div class="avatar">${initials}</div>`;
+    }
+
+    function renderCard(review, isPending = false, index = -1) {
+      const card = document.createElement('div');
+      card.className = 'review-card';
+      const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+
+      card.innerHTML = `
+        <div class="review-header">
+          ${createAvatar(review.name)}
+          <div class="name-and-stars">
+            <div class="review-name">${review.name || 'Mystery Glow-er'}</div>
+            <div class="stars">${stars}</div>
+          </div>
+        </div>
+        <div class="review-text">${review.comment}</div>
+      `;
+
+      if (isPending) {
+        const actions = document.createElement('div');
+        actions.className = 'pending-actions';
+        actions.innerHTML = `
+          <button class="approve-btn" onclick="approve(${index})">Approve & Glow</button>
+          <button class="delete-btn" onclick="remove(${index})">Delete</button>
+        `;
+        card.appendChild(actions);
+      }
+
+      return card;
+    }
+
+    function loadApproved() {
+      const container = document.getElementById('review-list');
+      container.innerHTML = '';
+      getData(APPROVED_KEY).forEach(r => container.appendChild(renderCard(r)));
+    }
+
+    function loadPending() {
+      const container = document.getElementById('pending-list');
+      container.innerHTML = '';
+      getData(PENDING_KEY).forEach((r, i) => container.appendChild(renderCard(r, true, i)));
+    }
+
+    window.approve = function(index) {
+      let pending = getData(PENDING_KEY);
+      let approved = getData(APPROVED_KEY);
+      approved.push(pending[index]);
+      pending.splice(index, 1);
+      saveData(APPROVED_KEY, approved);
+      saveData(PENDING_KEY, pending);
+      loadApproved();
+      loadPending();
+    };
+
+    window.remove = function(index) {
+      let pending = getData(PENDING_KEY);
+      pending.splice(index, 1);
+      saveData(PENDING_KEY, pending);
+      loadPending();
+    };
+
+    document.getElementById('review-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name    = document.getElementById('name').value.trim()    || '';
+      const rating  = parseInt(document.querySelector('[name="rating"]:checked').value);
+      const comment = document.getElementById('comment').value.trim();
+
+      if (!comment) return alert("Don't leave us hanging — share your thoughts!");
+
+      const review = { name, rating, comment };
+
+      let pending = getData(PENDING_KEY);
+      pending.push(review);
+      saveData(PENDING_KEY, pending);
+
+      const subject = encodeURIComponent('New Cosmic Review ✨');
+      const body    = encodeURIComponent(`From: ${name || 'Anonymous'}\nRating: ${rating}/5\n\n${comment}`);
+      window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+
+      e.target.reset();
+      alert('Your glow has been sent! Admin will review it soon.');
+    });
+
+    document.getElementById('admin-login').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value;
+      const pass  = document.getElementById('admin-password').value;
+
+      if (email === ADMIN_EMAIL && pass === ADMIN_PASSWORD) {
+        document.getElementById('admin-login').style.display = 'none';
+        document.getElementById('admin-content').style.display = 'block';
+        loadPending();
+      } else {
+        alert('Wrong key... try again 🌙');
+      }
+    });
+
+    document.getElementById('logout').onclick = () => {
+      document.getElementById('admin-login').style.display = 'grid';
+      document.getElementById('admin-content').style.display = 'none';
+    };
+
+    // Initial glow
+    loadApproved();
+  </script>
+</body>
+</html>
